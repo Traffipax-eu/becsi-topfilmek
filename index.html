@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<title>Topfilmek a bécsi Nonstop mozikban</title>
+<meta name="claude:search" content="Bécsi moziműsor a Nonstop Kino bérlet mozijaihoz, a következő hét napjai szerint. Kiemeli az IMDb top 500 és a Rotten Tomatoes top 300 filmjeit, mozival, időponttal és nyelvi változattal. Szűrhető moziműsor, kinoprogramm, toplista, mozikereső. Világító mozihomlokzatra emlékeztető táblák, sötétkék háttér éjszakai módban.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#dfe5f0;--ink:#182044;--soft:#4c5678;--line:#b4bfd6;--field:#f3f6fb;--sel:#182044;--selink:#fff;--box:#fffdf4;--boxink:#1a1a2e;--boxsoft:#5b5868;--rail:#d9d3bf;--bulb:#ffc02e;--mark:#ffe08a;--markink:#3a2a00;--red:#b0123c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a38;--ink:#edf0fb;--soft:#aab3d3;--line:#37406b;--field:#1e2549;--sel:#edf0fb;--selink:#141a38;--box:#fbf3d9;--rail:#dccfa6;--mark:#5a4710;--markink:#ffe39a;--red:#ff8ba6}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141a38;--ink:#edf0fb;--soft:#aab3d3;--line:#37406b;--field:#1e2549;--sel:#edf0fb;--selink:#141a38;--box:#fbf3d9;--rail:#dccfa6;--mark:#5a4710;--markink:#ffe39a;--red:#ff8ba6}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 5.5rem)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Instrument Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+a{color:inherit;text-underline-offset:.18em}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bulb);outline-offset:2px}
+header{padding:1.75rem 0 1rem;display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:end;justify-content:space-between}
+h1,h2,h3,.ttl{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,5.5vw,3.25rem);max-width:22ch}
+header p{margin:.5rem 0 0;color:var(--soft);max-width:52ch}
+.btn{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:.55rem .9rem;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.days{display:flex;gap:.35rem;overflow-x:auto;padding-top:.6rem;padding-bottom:.6rem}
+.days button{flex:1 0 auto;min-width:5.4rem;background:none;border:0;border-radius:6px;padding:.4rem .7rem;cursor:pointer;text-align:left;line-height:1.25}
+.days b{display:block;font-weight:600}.days span{font-size:.85rem;color:var(--soft)}
+.days [aria-pressed=true]{background:var(--sel);color:var(--selink)}.days [aria-pressed=true] span{color:inherit}
+.flt{display:flex;flex-wrap:wrap;gap:.75rem;padding:1.1rem 0 1.4rem;align-items:end}
+.flt label{display:grid;gap:.2rem;font-size:.85rem;color:var(--soft);flex:1 1 9.5rem}
+.flt select,.flt input{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:.5rem .6rem;color:var(--ink);font-size:1rem;width:100%;height:2.75rem}
+/* világító tábla */
+.lit{background:var(--box);color:var(--boxink);border:6px solid #182044;outline:3px dotted var(--bulb);outline-offset:-4.5px;padding:.4rem 1.5rem 1rem;margin:0 0 1.5rem}
+.lit h2{font-size:1.55rem;color:#a80f38;padding:1rem 0 .45rem;border-bottom:3px solid var(--rail)}
+.row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:.4rem 2rem;padding:.8rem 0 .85rem;border-bottom:3px solid var(--rail)}
+.row:last-child{border-bottom:0}
+.row .ttl{font-size:clamp(1.65rem,3.6vw,2.35rem);overflow-wrap:anywhere}
+.meta{font-size:.9rem;color:var(--boxsoft);margin:.3rem 0 0}
+.rk{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 0;font-size:.88rem;font-weight:600}
+.rk>*{padding:.12rem .5rem;border-radius:3px;text-decoration:none}
+.im{background:var(--bulb);color:#241a00}.rt{background:#a80f38;color:#fff}
+a.im:hover,a.rt:hover{text-decoration:underline}
+.sh{list-style:none;margin:0;padding:0}
+.sh li{display:grid;grid-template-columns:3.4rem 1fr auto;gap:.6rem;padding:.22rem 0;align-items:baseline}
+.sh time{font-weight:700;font-variant-numeric:tabular-nums;font-size:1.08rem}
+.v{font-size:.85rem;opacity:.8}
+.past{opacity:.45}
+.sec{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between;align-items:center;margin:2.5rem 0 1rem}
+.sec h2{font-size:2.1rem}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--field);padding:.5rem .9rem;cursor:pointer}
+.seg [aria-pressed=true]{background:var(--sel);color:var(--selink)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:.8rem 0;font-weight:600;font-size:1.1rem}summary span{color:var(--soft);font-weight:400;font-size:.95rem;margin-left:.6rem}
+.all{list-style:none;margin:0;padding:0 0 1rem}
+.all>li{display:grid;grid-template-columns:minmax(0,20rem) 1fr;gap:.25rem 1.75rem;padding:.6rem .6rem;border-top:1px solid var(--line)}
+.all>li:first-child{border-top:0}
+.all .n{font-weight:600;overflow-wrap:anywhere}
+.all .top{background:var(--mark);color:var(--markink)}
+.all .top small{display:block;font-weight:500}
+.ts{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem}.ts b{font-variant-numeric:tabular-nums}
+.k .ts{display:grid;gap:.15rem}.k mark{background:var(--mark);color:var(--markink);padding:0 .3rem;font-weight:600}
+.msg{padding:1.5rem 0;color:var(--soft)}.lit .msg{color:var(--boxsoft)}
+.warn{border-left:5px solid var(--red);background:var(--field);padding:.8rem 1rem;margin:0 0 1.25rem}
+footer{color:var(--soft);font-size:.92rem;padding:2rem 0 3rem;max-width:75ch}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:1.5rem;max-width:36rem;width:calc(100% - 2rem)}
+dialog::backdrop{background:rgba(10,14,36,.6)}
+dialog h2{font-size:1.8rem}dialog ol{padding-left:1.3rem}dialog li{margin:.35rem 0}
+textarea{width:100%;height:9rem;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:.6rem;font-size:1rem}
+.act{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}#pm{margin:.7rem 0 0;font-weight:600}
+@media(max-width:44rem){.row,.all>li{grid-template-columns:minmax(0,1fr)}.lit{padding:.2rem .95rem .8rem}.days button{min-width:4.9rem}}
+</style></head><body>
+<div class="w"><header><div><h1>Topfilmek a bécsi Nonstop mozikban</h1><p id="sub"></p></div></header></div>
+<nav aria-label="Nap választása"><div class="w days" id="days"></div></nav>
+<main class="w">
+<div class="flt">
+<label>Mozi<select id="fk"></select></label>
+<label>Nyelvi változat<select id="fv"><option value="">Mindegy</option><option value="O">Eredeti nyelven (bármilyen felirattal)</option><option value="OmeU">Eredeti, angol felirattal (OmeU)</option><option value="OmdU">Eredeti, német felirattal (OmdU)</option><option value="DF">Német változat (DF)</option></select></label>
+<label>Legkorábbi kezdés<select id="ft"><option value="">Bármikor</option><option>12:00</option><option>14:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select></label>
+<label>Film keresése<input id="fq" type="search" placeholder="Cím vagy rendező"></label>
+</div>
+<div id="warn"></div>
+<section class="lit" id="lit" aria-label="Topfilmek"></section>
+<section><div class="sec"><h2>Teljes műsor</h2><div class="seg" id="seg"><button data-v="film">Filmek szerint</button><button data-v="kino">Mozik szerint</button></div></div><div id="all"></div></section>
+<footer><p>DF: német változat. OV: eredeti nyelven, felirat nélkül. OmdU: eredeti nyelven, német felirattal. OmeU: eredeti nyelven, angol felirattal. A halvány időpontok már elmúltak.</p>
+<p>A műsor forrása a <a href="https://nonstopkino.at/programm/?location=wien" target="_blank" rel="noopener">nonstopkino.at</a>, indulás előtt ott vagy a mozi oldalán érdemes ellenőrizni. Az IMDb hivatalosan csak 250 filmes listát közöl, ezért az 500-as rangsor az IMDb értékeléseiből és szavazatszámaiból számolt sorrend (<span id="imd"></span>). A Rotten Tomatoes listája 300 filmes, 2025. december 15-i állapot; a 151. helyezett hiányzik, mert a forrásoldalon üres volt.</p></footer>
+</main>
+<script>
+(()=>{
+
+const nm=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/½/g,' 1/2').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+let IX={},mc={};
+
+function top(t){if(t in mc)return mc[t];const ps=[...t.matchAll(/\(([^)]*)\)/g)].map(m=>m[1]),y=+(ps.find(p=>/^(19|20)\d\d$/.test(p))||0),b=t.replace(/\([^)]*\)/g,'').trim();
+ let r=null;for(const c of [t,b,...ps.filter(p=>!/^\d+(mm)?$/i.test(p)),b.split(' – ')[0]]){const e=IX[nm(c)];if(e&&(e.i<=500||e.q)&&nm(c)&&(!y||!e.y||Math.abs(y-e.y)<2)){r=e;break}}return mc[t]=r}
+
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vie=()=>new Date().toLocaleString('sv-SE',{timeZone:'Europe/Vienna'});
+const today=()=>vie().slice(0,10),D=(d,o)=>new Date(d+'T12:00:00Z').toLocaleDateString('hu-HU',{timeZone:'UTC',...o});
+let data=[],got='',st={day:'week',view:'film'};
+async function load(){const j=await(await fetch('data.json',{cache:'no-store'})).json();data=j.rows;got=j.got;IX={};mc={};for(const e of j.top)for(const x of[e.t,...e.a])IX[nm(x)]??=e;$('imd').textContent=D(j.imdb,{year:'numeric',month:'long',day:'numeric'})}
+const isPast=r=>r.d+' '+r.h<vie().slice(0,16);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const group=(a,f)=>{const m=new Map;for(const x of a){const k=f(x);m.has(k)?m.get(k).push(x):m.set(k,[x])}return m};
+const map=k=>`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(k.replace(/CEE.*NEMA/,'Kino')+' Kino Wien')}" target="_blank" rel="noopener">${esc(k)}</a>`;
+const ranks=e=>`${e.i<=500?`<a class="im" href="https://www.imdb.com/title/${e.id}/" target="_blank" rel="noopener">IMDb ${e.i}. hely, ${String(e.r.toFixed(1)).replace('.',',')} pont</a>`:''}${e.q?`<a class="rt" href="https://editorial.rottentomatoes.com/guide/best-movies-of-all-time/" target="_blank" rel="noopener">Rotten Tomatoes ${e.q}. hely</a>`:''}`;
+const plain=e=>[e.i<=500?`IMDb ${e.i}.`:'',e.q?`Rotten Tomatoes ${e.q}.`:''].filter(Boolean).join(', ');
+function render(){
+ const td=today(),end=new Date(Date.parse(td+'T12:00Z')+6*864e5).toISOString().slice(0,10);
+ const wk=data.filter(r=>r.d>=td&&r.d<=end),days=[...new Set(wk.map(r=>r.d))].sort();
+ if(st.day!=='week'&&!days.includes(st.day))st.day='week';
+ $('sub').textContent=`A következő hét műsora, kiemelve az IMDb top 500 és a Rotten Tomatoes top 300 filmjeit. Műsor állapota: ${D(got,{year:'numeric',month:'long',day:'numeric'})}`;
+ $('days').innerHTML=[['week','Egész hét',days.length?D(days[0],{month:'short',day:'numeric'})+'–'+D(days.at(-1),{month:'short',day:'numeric'}):''],...days.map(d=>[d,d===td?'Ma':cap(D(d,{weekday:'long'})),D(d,{month:'short',day:'numeric'})])].map(([k,a,b])=>`<button data-d="${k}" aria-pressed="${st.day===k}"><b>${a}</b><span>${b}</span></button>`).join('');
+ const ks=[...new Set(data.map(r=>r.k))].sort((a,b)=>a.localeCompare(b,'de')),fk=$('fk').value;
+ $('fk').innerHTML='<option value="">Minden mozi</option>'+ks.map(k=>`<option${k===fk?' selected':''}>${esc(k)}</option>`).join('');
+ const v=$('fv').value,t0=$('ft').value,q=nm($('fq').value);
+ const rows=wk.filter(r=>(st.day==='week'||r.d===st.day)&&(!$('fk').value||r.k===$('fk').value)&&(!v||(v==='O'?/^O/.test(r.v):r.v.startsWith(v)))&&(!t0||r.h>=t0)&&(!q||nm(r.t+(top(r.t)?.t||'')+(top(r.t)?.d||'')).includes(q))).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
+ $('warn').innerHTML=days.length<4?`<p class="warn">${days.length?'A betöltött műsor már csak '+days.length+' napra szól.':'A betöltött műsor lejárt.'} Úgy tűnik, elakadt a napi frissítés.</p>`:'';
+ const tops=rows.filter(r=>top(r.t));
+ $('lit').innerHTML=tops.length?[...group(tops,r=>r.d)].map(([d,a])=>`<h2>${cap(D(d,{weekday:'long',month:'long',day:'numeric'}))}</h2>`+[...group(a,r=>nm(top(r.t).t)+top(r.t).y)].map(([,s])=>{const e=top(s[0].t),t=s[0].t,o=nm(t).includes(nm(e.t))?'':e.t;return`<article class="row"><div><h3 class="ttl">${esc(t)}</h3><p class="meta">${[o,e.y||'',e.d,e.m?e.m+' perc':''].filter(Boolean).map(esc).join(', ')}</p><p class="rk">${ranks(e)}</p></div><ul class="sh">${s.map(r=>`<li${isPast(r)?' class="past"':''}><time>${r.h}</time><span>${map(r.k)}</span><span class="v">${r.v}</span></li>`).join('')}</ul></article>`}).join('')).join(''):'<p class="msg">Ezekkel a szűrőkkel nincs toplistás film. Válassz másik napot, vagy lazíts a szűrőkön.</p>';
+ for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.v===st.view);
+ const film=a=>`<ul class="all">${[...group(a,r=>r.t)].map(([t,s])=>{const e=top(t);return`<li${e?' class="top"':''}><div class="n">${esc(t)}${e?`<small>${plain(e)}</small>`:''}</div><div class="ts">${s.map(r=>`<span${isPast(r)?' class="past"':''}><b>${r.h}</b> ${esc(r.k)} <span class="v">${r.v}</span></span>`).join('')}</div></li>`}).join('')}</ul>`;
+ const kino=a=>`<ul class="all k">${[...group(a,r=>r.k)].sort((x,y)=>x[0].localeCompare(y[0],'de')).map(([k,s])=>`<li><div class="n">${map(k)}</div><div class="ts">${s.map(r=>`<span${isPast(r)?' class="past"':''}><b>${r.h}</b> ${top(r.t)?`<mark>${esc(r.t)}</mark>`:esc(r.t)} <span class="v">${r.v}</span></span>`).join('')}</div></li>`).join('')}</ul>`;
+ const g=[...group(rows,r=>r.d)];
+ $('all').innerHTML=g.length?g.map(([d,a],i)=>`<details${i===0||q?' open':''}><summary>${cap(D(d,{weekday:'long',month:'long',day:'numeric'}))}<span>${new Set(a.map(r=>r.t)).size} film, ${a.length} vetítés</span></summary>${st.view==='film'?film(a):kino(a)}</details>`).join(''):'<p class="msg">Nincs a szűrőknek megfelelő vetítés.</p>';
+}
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){st.day=b.dataset.d;render()}};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){st.view=b.dataset.v;render()}};
+for(const i of['fk','fv','ft'])$(i).onchange=render;$('fq').oninput=render;
+const go=()=>load().then(render).catch(()=>{$('warn').innerHTML='<p class="warn">A műsort most nem sikerült betölteni. Frissítsd az oldalt kicsit később.</p>'});
+go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
+})();
+</script></body></html>
